@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dominik Asche — Fotografie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#13120f;
+    --paper:#ede7da;
+    --brass:#b8935a;
+    --teal:#2c4a45;
+    --grey:#8c8576;
+    --line: rgba(237,231,218,0.16);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html,body{height:100%;}
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    overflow:hidden;
+  }
+
+  /* ---------- Stage ---------- */
+  .stage{
+    position:relative;
+    width:100vw;
+    height:100vh;
+  }
+
+  .slide{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transition:opacity 2.4s ease;
+  }
+
+  .slide.active{
+    opacity:1;
+    z-index:1;
+  }
+
+  .slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:saturate(0.92) contrast(1.04);
+    transform:scale(1.06);
+    animation:kenburns 22s ease-in-out forwards;
+  }
+
+  @keyframes kenburns{
+    0%{ transform:scale(1.0) translate(0,0); }
+    100%{ transform:scale(1.12) translate(-1.5%, -1%); }
+  }
+
+  .stage::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(19,18,15,0.55) 0%, rgba(19,18,15,0.05) 22%, rgba(19,18,15,0.05) 60%, rgba(19,18,15,0.85) 100%);
+    z-index:2;
+    pointer-events:none;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:absolute;
+    top:0; left:0; right:0;
+    z-index:5;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:2.4rem 3rem;
+  }
+
+  .mark{
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    font-size:1.05rem;
+    letter-spacing:0.02em;
+  }
+
+  .mark em{
+    font-style:italic;
+    color:var(--brass);
+  }
+
+  nav{
+    display:flex;
+    gap:2.2rem;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--paper);
+    opacity:0.75;
+  }
+
+  nav a{ color:inherit; text-decoration:none; }
+  nav a:hover{ opacity:0.6; }
+
+  /* ---------- Hero text ---------- */
+  .hero{
+    position:absolute;
+    left:3rem;
+    bottom:7.4rem;
+    z-index:5;
+    max-width:54rem;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:0.9rem;
+    display:block;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:300;
+    font-size:clamp(2.6rem, 6vw, 5.2rem);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+  }
+
+  h1 .accent{
+    font-style:italic;
+    font-weight:400;
+    color:var(--paper);
+  }
+
+  .sub{
+    margin-top:1.1rem;
+    font-size:0.98rem;
+    color:var(--paper);
+    opacity:0.72;
+    max-width:30rem;
+    line-height:1.55;
+  }
+
+  /* ---------- Caption strip (signature element) ---------- */
+  .strip{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    z-index:6;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:1.1rem 3rem;
+    border-top:1px solid var(--line);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.74rem;
+    letter-spacing:0.04em;
+    color:var(--paper);
+    opacity:0.85;
+    backdrop-filter: blur(2px);
+  }
+
+  .strip-left{ display:flex; align-items:center; gap:1rem; }
+
+  .index-counter{ color:var(--brass); }
+
+  .strip a{
+    color:var(--paper);
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1px;
+    transition:opacity .2s, border-color .2s;
+  }
+
+  .strip a:hover{ opacity:0.65; border-color:var(--brass); }
+
+  .strip-right{ display:flex; align-items:center; gap:1.6rem; }
+
+  .source-tag{
+    display:flex; align-items:center; gap:0.5rem;
+    color:var(--grey);
+  }
+
+  .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--brass);
+    animation:pulse 2.4s infinite;
+  }
+
+  @keyframes pulse{
+    0%,100%{ opacity:1; }
+    50%{ opacity:0.25; }
+  }
+
+  /* ---------- Progress dashes ---------- */
+  .progress{
+    position:absolute;
+    bottom:4.6rem;
+    left:3rem;
+    z-index:6;
+    display:flex;
+    gap:6px;
+  }
+
+  .progress span{
+    width:22px; height:2px;
+    background:var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .progress span.active::after{
+    content:"";
+    position:absolute; inset:0;
+    background:var(--brass);
+    animation:fill linear forwards;
+  }
+
+  @keyframes fill{
+    from{ width:0; }
+    to{ width:100%; }
+  }
+
+  /* ---------- Loading / fallback notice ---------- */
+  .notice{
+    position:absolute;
+    top:6.2rem;
+    left:3rem;
+    z-index:6;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    color:var(--grey);
+    max-width:22rem;
+    line-height:1.5;
+    background:rgba(19,18,15,0.55);
+    padding:0.7rem 0.9rem;
+    border-left:2px solid var(--brass);
+    display:none;
+  }
+
+  .notice.show{ display:block; }
+
+  @media (max-width:720px){
+    header, .strip{ padding:1.3rem 1.4rem; }
+    .hero{ left:1.4rem; right:1.4rem; bottom:6.4rem; }
+    .progress{ left:1.4rem; bottom:4rem; }
+    nav{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .slide img{ animation:none; }
+    .slide{ transition:opacity 0.4s ease; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <!-- Slides werden per JS eingefügt -->
+</div>
+
+<header>
+  <div class="mark">DOMINIK <em>ASCHE</em></div>
+  <nav>
+    <a href="#">Arbeiten</a>
+    <a href="#">Über</a>
+    <a href="https://bajour.ch" target="_blank" rel="noopener">Bajour.ch</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <span class="eyebrow">Fotojournalismus — Basel</span>
+  <h1>Bilder, die <span class="accent">bleiben.</span></h1>
+  <p class="sub">Eine kuratierte Auswahl aktueller Aufnahmen, automatisch bezogen aus dem redaktionellen Feed von Bajour — mit Quellenangabe zu jedem Artikel.</p>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<div class="notice" id="notice"></div>
+
+<div class="strip">
+  <div class="strip-left">
+    <span class="index-counter" id="counter">01 / 01</span>
+    <a id="caption-link" href="https://bajour.ch" target="_blank" rel="noopener">Lade Bildunterschrift …</a>
+  </div>
+  <div class="strip-right">
+    <div class="source-tag"><span class="dot"></span> Live von bajour.ch</div>
+  </div>
+</div>
+
+<script>
+/* ====================================================
+   Konfiguration
+   ==================================================== */
+const FEED_URL = "https://bajour.ch/api/rss-feed";
+const SLIDE_DURATION = 9000; // ms pro Bild — "langsamer Ablauf"
+const PHOTOGRAPHER_FILTER = "Dominik Asche"; // wird angewendet, falls der Feed Autoren liefert
+
+// Platzhalter, falls der Feed nicht erreichbar ist (CORS) oder leer bleibt
+const FALLBACK_SLIDES = [
+  { img: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=1600", title: "Platzhalter — Basel bei Nacht", link: "https://bajour.ch" },
+  { img: "https://images.unsplash.com/photo-1473625247510-8ceb1760488d?q=80&w=1600", title: "Platzhalter — Strassenszene", link: "https://bajour.ch" },
+  { img: "https://images.unsplash.com/photo-1493514789931-586cb221d7a7?q=80&w=1600", title: "Platzhalter — Architektur", link: "https://bajour.ch" },
+];
+
+let slides = [];
+let current = 0;
+let timer = null;
+
+const stage = document.getElementById("stage");
+const progress = document.getElementById("progress");
+const counter = document.getElementById("counter");
+const captionLink = document.getElementById("caption-link");
+const notice = document.getElementById("notice");
+
+function showNotice(text){
+  notice.textContent = text;
+  notice.classList.add("show");
+}
+
+/* ====================================================
+   RSS laden & parsen
+   ==================================================== */
+async function loadFeed(){
+  try{
+    const res = await fetch(FEED_URL, { mode: "cors" });
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const text = await res.text();
+    const xml = new DOMParser().parseFromString(text, "application/xml");
+
+    if(xml.querySelector("parsererror")) throw new Error("XML konnte nicht geparst werden");
+
+    const items = Array.from(xml.querySelectorAll("item"));
+    let parsed = items.map(item => {
+      const title = item.querySelector("title")?.textContent?.trim() || "Ohne Titel";
+      const link = item.querySelector("link")?.textContent?.trim() || "https://bajour.ch";
+      const creator = item.getElementsByTagName("dc:creator")[0]?.textContent?.trim() || "";
+
+      // Bild-URL: enclosure, media:content, oder erstes <img> in der description
+      let img = item.querySelector("enclosure")?.getAttribute("url")
+              || item.getElementsByTagName("media:content")[0]?.getAttribute("url");
+
+      if(!img){
+        const desc = item.querySelector("description")?.textContent || "";
+        const match = desc.match(/<img[^>]+src="([^"]+)"/i);
+        if(match) img = match[1];
+      }
+
+      return { img, title, link, creator };
+    }).filter(s => !!s.img);
+
+    // Falls der Feed Autoreninfos liefert, nach Fotograf filtern
+    const filtered = parsed.filter(s => s.creator.toLowerCase().includes(PHOTOGRAPHER_FILTER.toLowerCase()));
+    if(filtered.length > 0) parsed = filtered;
+    else if(parsed.some(s => s.creator)) {
+      showNotice("Hinweis: Der Feed liefert Autoren-Infos, aber keine Treffer für \"" + PHOTOGRAPHER_FILTER + "\". Es werden aktuell alle Artikelbilder gezeigt.");
+    }
+
+    if(parsed.length === 0) throw new Error("Keine Bilder im Feed gefunden");
+
+    slides = parsed.slice(0, 12);
+  } catch(err){
+    console.warn("RSS-Feed konnte nicht geladen werden:", err);
+    showNotice("Live-Feed von bajour.ch aktuell nicht erreichbar (vermutlich CORS-Sperre im Browser). Es werden Platzhalterbilder gezeigt — ein kleiner Server-Proxy würde das beheben.");
+    slides = FALLBACK_SLIDES;
+  }
+}
+
+/* ====================================================
+   Rendering
+   ==================================================== */
+function buildSlides(){
+  stage.innerHTML = "";
+  progress.innerHTML = "";
+
+  slides.forEach((s, i) => {
+    const el = document.createElement("div");
+    el.className = "slide";
+    el.innerHTML = `<img src="${s.img}" alt="${escapeHtml(s.title)}" loading="${i === 0 ? 'eager' : 'lazy'}">`;
+    stage.appendChild(el);
+
+    const dash = document.createElement("span");
+    progress.appendChild(dash);
+  });
+}
+
+function escapeHtml(str){
+  const d = document.createElement("div");
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+function showSlide(i){
+  const allSlides = document.querySelectorAll(".slide");
+  const allDashes = document.querySelectorAll(".progress span");
+
+  allSlides.forEach(s => s.classList.remove("active"));
+  allDashes.forEach(d => { d.classList.remove("active"); d.style.removeProperty("--dur"); });
+
+  allSlides[i].classList.add("active");
+  const activeDash = allDashes[i];
+  activeDash.classList.add("active");
+  activeDash.style.setProperty("animation-duration", SLIDE_DURATION + "ms");
+  // re-trigger fill animation
+  activeDash.querySelector ? null : null;
+
+  const s = slides[i];
+  counter.textContent = String(i + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+  captionLink.textContent = s.title;
+  captionLink.href = s.link;
+}
+
+function next(){
+  current = (current + 1) % slides.length;
+  showSlide(current);
+}
+
+function start(){
+  buildSlides();
+  showSlide(0);
+  timer = setInterval(next, SLIDE_DURATION);
+}
+
+loadFeed().then(start);
+</script>
+
+</body>
+</html>
